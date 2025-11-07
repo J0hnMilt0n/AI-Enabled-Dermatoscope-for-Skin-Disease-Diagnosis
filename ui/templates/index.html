@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Dermatoscope - Skin Disease Diagnosis</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <i class="fas fa-microscope"></i>
+          <h1>AI-Enabled Dermatoscope</h1>
+        </div>
+        <p class="subtitle">
+          Advanced Skin Disease Detection using Deep Learning
+        </p>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Upload Section -->
+        <div class="upload-section">
+          <h2><i class="fas fa-upload"></i> Upload Skin Lesion Image</h2>
+
+          <div class="upload-area" id="uploadArea">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Drag & Drop your image here</p>
+            <p class="upload-hint">or click to browse</p>
+            <input
+              type="file"
+              id="imageInput"
+              accept="image/png,image/jpeg,image/jpg,image/bmp"
+              hidden
+            />
+          </div>
+
+          <div class="options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="generateGradcam" checked />
+              <span>Generate Grad-CAM Visualization</span>
+            </label>
+          </div>
+
+          <button class="btn btn-primary" id="predictBtn" disabled>
+            <i class="fas fa-brain"></i> Analyze Image
+          </button>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="preview-section" id="previewSection" style="display: none">
+          <h2><i class="fas fa-image"></i> Image Preview</h2>
+          <div class="image-preview">
+            <img id="previewImage" src="" alt="Preview" />
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection" style="display: none">
+          <h2><i class="fas fa-chart-line"></i> Diagnosis Results</h2>
+
+          <!-- Primary Diagnosis -->
+          <div class="primary-diagnosis" id="primaryDiagnosis">
+            <div class="diagnosis-header">
+              <h3>Primary Diagnosis</h3>
+            </div>
+            <div class="diagnosis-content">
+              <div class="diagnosis-name" id="diagnosisName">-</div>
+              <div class="confidence-bar">
+                <div
+                  class="confidence-fill"
+                  id="confidenceFill"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <div class="confidence-text" id="confidenceText">
+                Confidence: 0%
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Predictions -->
+          <div class="predictions-list">
+            <h3>Top Predictions</h3>
+            <div id="predictionsList"></div>
+          </div>
+
+          <!-- Grad-CAM Visualization -->
+          <div
+            class="gradcam-section"
+            id="gradcamSection"
+            style="display: none"
+          >
+            <h3><i class="fas fa-heat"></i> Grad-CAM Heatmap</h3>
+            <p class="gradcam-description">
+              This heatmap shows which regions of the image the AI model focused
+              on when making the diagnosis. Warmer colors (red/yellow) indicate
+              higher importance.
+            </p>
+            <div class="gradcam-image">
+              <img id="gradcamImage" src="" alt="Grad-CAM Visualization" />
+            </div>
+          </div>
+
+          <!-- Medical Disclaimer -->
+          <div class="disclaimer">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>Medical Disclaimer:</strong>
+            This AI prediction is for research and educational purposes only. It
+            should NOT replace professional medical diagnosis. Please consult a
+            qualified dermatologist for accurate diagnosis and treatment.
+          </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none">
+          <div class="spinner"></div>
+          <p>Analyzing image...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage" style="display: none">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="errorText"></span>
+        </div>
+      </main>
+
+      <!-- Info Section -->
+      <section class="info-section">
+        <h2><i class="fas fa-info-circle"></i> About the System</h2>
+        <div class="info-grid">
+          <div class="info-card">
+            <i class="fas fa-database"></i>
+            <h3>Dataset</h3>
+            <p>Trained on HAM10000 dataset with 10,015+ dermatoscopic images</p>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-brain"></i>
+            <h3>AI Model</h3>
+            <p>
+              Deep Learning CNN with transfer learning for accurate
+              classification
+            </p>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-diagnoses"></i>
+            <h3>7 Disease Classes</h3>
+            <p>Melanoma, BCC, Actinic Keratoses, Nevi, and more</p>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-chart-pie"></i>
+            <h3>High Accuracy</h3>
+            <p>State-of-the-art performance with detailed confidence scores</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>
+          &copy; 2025 AI Dermatoscope Project | For Research & Educational Use
+          Only
+        </p>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv
+
+# Dataset files
+data/raw/
+data/processed/
+*.csv
+*.jpg
+*.jpeg
+*.png
+*.bmp
+
+# Model files
+models/checkpoints/*.pth
+models/*.pth
+*.h5
+*.pkl
+
+# Logs and outputs
+logs/
+*.log
+evaluation_results/
+gradcam_output/
+uploads/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Training artifacts
+tensorboard/
+wandb/
+mlruns/
+
+# Kaggle
+.kaggle/
+kaggle.json
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json

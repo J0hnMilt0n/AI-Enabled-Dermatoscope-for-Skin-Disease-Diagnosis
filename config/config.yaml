@@ -1,0 +1,131 @@
+# Configuration for AI Dermatoscope Project
+
+# Dataset Configuration
+dataset:
+  name: "HAM10000"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  train_dir: "data/processed/train"
+  val_dir: "data/processed/val"
+  test_dir: "data/processed/test"
+  metadata_file: "data/HAM10000_metadata.csv"
+
+  # Data split ratios
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+  # Class labels (HAM10000 7 disease categories)
+  classes:
+    - "akiec" # Actinic keratoses and intraepithelial carcinoma
+    - "bcc" # Basal cell carcinoma
+    - "bkl" # Benign keratosis-like lesions
+    - "df" # Dermatofibroma
+    - "mel" # Melanoma
+    - "nv" # Melanocytic nevi
+    - "vasc" # Vascular lesions
+
+  class_names:
+    akiec: "Actinic Keratoses"
+    bcc: "Basal Cell Carcinoma"
+    bkl: "Benign Keratosis"
+    df: "Dermatofibroma"
+    mel: "Melanoma"
+    nv: "Melanocytic Nevi"
+    vasc: "Vascular Lesions"
+
+# Image preprocessing
+preprocessing:
+  image_size: [224, 224]
+  normalize_mean: [0.485, 0.456, 0.406] # ImageNet statistics
+  normalize_std: [0.229, 0.224, 0.225]
+
+# Data augmentation
+augmentation:
+  train:
+    - RandomRotation: { degrees: 20 }
+    - RandomHorizontalFlip: { p: 0.5 }
+    - RandomVerticalFlip: { p: 0.5 }
+    - ColorJitter: { brightness: 0.2, contrast: 0.2, saturation: 0.2, hue: 0.1 }
+    - RandomResizedCrop: { size: 224, scale: [0.8, 1.0] }
+
+  test:
+    - Resize: { size: 224 }
+    - CenterCrop: { size: 224 }
+
+# Model Configuration
+model:
+  architecture: "efficientnet_b2" # Options: efficientnet_b0, efficientnet_b2, resnet50, densenet121
+  pretrained: true
+  num_classes: 7
+  dropout_rate: 0.3
+  classifier_hidden_dim: 512
+
+# Training Configuration
+training:
+  batch_size: 32
+  num_epochs: 50
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "Adam" # Options: Adam, AdamW, SGD
+
+  # Learning rate scheduler
+  scheduler:
+    type: "CosineAnnealingLR" # Options: StepLR, CosineAnnealingLR, ReduceLROnPlateau
+    T_max: 50
+    eta_min: 0.00001
+
+  # Loss function
+  loss:
+    type: "CrossEntropyLoss" # Options: CrossEntropyLoss, FocalLoss
+    label_smoothing: 0.1
+    class_weights: true # Use weighted loss for imbalanced classes
+
+  # Early stopping
+  early_stopping:
+    patience: 10
+    min_delta: 0.001
+    monitor: "val_loss"
+
+  # Mixed precision training
+  mixed_precision: true
+
+  # Checkpoint saving
+  save_best_only: true
+  save_dir: "models/checkpoints"
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "auroc"
+    - "confusion_matrix"
+
+  visualization:
+    grad_cam: true
+    confusion_matrix: true
+    roc_curves: true
+    prediction_examples: true
+
+# Inference Configuration
+inference:
+  model_path: "models/best_model.pth"
+  confidence_threshold: 0.5
+  device: "cuda" # Options: cuda, cpu
+  batch_size: 1
+
+# UI Configuration
+ui:
+  host: "0.0.0.0"
+  port: 5000
+  max_upload_size: 10 # MB
+  allowed_extensions: ["jpg", "jpeg", "png", "bmp"]
+
+# Logging
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  tensorboard_dir: "logs/tensorboard"
